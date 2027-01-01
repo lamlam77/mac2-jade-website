@@ -1,0 +1,757 @@
+<title>Jade India Morgan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Bilingual French and English portfolio website for Jade India Morgan, a bespoke joiner and cabinetmaker near Limoges, France. Warm natural-wood design with a fixed parallax hero, a sliding FR/EN language toggle, a work carousel, and sections for services, approach and contact. A craftsperson's showcase site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* ===== Layout concept: warm editorial scroll — fixed parallax bands between
+   calm content sections; natural wood palette; serif display (Fraunces) over
+   clean sans (Inter); a work carousel and a sliding FR/EN toggle. ===== */
+:root{
+  /* palette — light (warm linen & wood) */
+  --bg:#f4eee3; --surface:#fbf7ef; --surface-2:#ece2d1;
+  --fg:#2a241d; --muted:#6d6151; --faint:#8c8070;
+  --line:#ddd0bc; --line-soft:#e7dccb;
+  --walnut:#6b472e; --walnut-2:#875c3c;
+  --accent:#6f7a4f; --accent-2:#59632f;
+  --on-dark:#f6efe2;
+  --shadow:0 18px 50px -28px rgba(50,35,20,.45);
+  --shadow-sm:0 8px 26px -18px rgba(50,35,20,.40);
+  --maxw:1180px;
+  --ff-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --ff-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171310; --surface:#201a14; --surface-2:#2a2118;
+  --fg:#ece2d3; --muted:#b4a793; --faint:#948877;
+  --line:#352b20; --line-soft:#2c231a;
+  --walnut:#cf9d6f; --walnut-2:#dcae80;
+  --accent:#a9b37d; --accent-2:#bcc593;
+  --on-dark:#f6efe2;
+  --shadow:0 20px 55px -30px rgba(0,0,0,.75);
+  --shadow-sm:0 10px 30px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#171310; --surface:#201a14; --surface-2:#2a2118;
+  --fg:#ece2d3; --muted:#b4a793; --faint:#948877;
+  --line:#352b20; --line-soft:#2c231a;
+  --walnut:#cf9d6f; --walnut-2:#dcae80;
+  --accent:#a9b37d; --accent-2:#bcc593;
+  --on-dark:#f6efe2;
+  --shadow:0 20px 55px -30px rgba(0,0,0,.75);
+  --shadow-sm:0 10px 30px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff-body);
+  font-size:clamp(15px,1.05vw,16.5px);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--on-dark)}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+h1,h2,h3{font-family:var(--ff-display);font-weight:500;line-height:1.08;
+  text-wrap:balance;letter-spacing:-.01em;margin:0}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent-2);font-weight:600;margin:0 0 1rem}
+.lede{color:var(--muted);font-size:clamp(1.02rem,1.5vw,1.18rem);line-height:1.7;max-width:60ch}
+
+/* top band under the phone status bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:60;background:var(--surface)}
+
+/* ===== Header ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);transition:background .3s,border-color .3s}
+.bar{display:flex;align-items:center;gap:1rem;min-height:66px;padding-block:.55rem}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;margin-right:auto}
+.brand b{font-family:var(--ff-display);font-weight:500;font-size:1.18rem;letter-spacing:.005em}
+.brand span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-top:.32rem}
+nav.links{display:flex;gap:1.6rem;align-items:center}
+nav.links a{text-decoration:none;color:var(--muted);font-size:.86rem;font-weight:500;
+  letter-spacing:.01em;padding:.3rem 0;position:relative;transition:color .2s}
+nav.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1.5px;
+  background:var(--accent);transition:right .28s ease}
+nav.links a:hover{color:var(--fg)}
+nav.links a:hover::after{right:0}
+
+/* language toggle */
+.lang{display:inline-flex;align-items:center;gap:0;position:relative;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface-2);border-radius:999px;
+  padding:3px;font-family:var(--ff-body);font-weight:600;font-size:.74rem;letter-spacing:.06em}
+.lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang .opt{position:relative;z-index:2;padding:.32rem .62rem;border-radius:999px;
+  color:var(--faint);transition:color .25s}
+.lang .opt.on{color:var(--on-dark)}
+.lang .knob{position:absolute;z-index:1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);
+  background:var(--walnut);border-radius:999px;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.lang[aria-checked="true"] .knob{transform:translateX(100%)}
+
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:42px;height:38px;cursor:pointer;color:var(--fg);align-items:center;justify-content:center}
+.menu-btn svg{width:20px;height:20px}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:clamp(540px,92vh,860px);display:flex;align-items:flex-end;
+  color:var(--on-dark);overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;
+  background-image:url('img/hero.jpg');background-size:cover;
+  background-position:center 40%;background-attachment:fixed}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(24,17,10,.30) 0%,rgba(24,17,10,.18) 38%,rgba(24,16,9,.72) 100%)}
+.hero-inner{padding-block:clamp(2.5rem,7vh,5.5rem) clamp(2.2rem,6vh,4rem);max-width:760px}
+.hero h1{color:#fff;font-size:clamp(2.3rem,6.2vw,4.3rem);font-weight:500;letter-spacing:-.018em}
+.hero .eyebrow{color:#e8dcc4}
+.hero p{color:#f0e7d8;font-size:clamp(1.02rem,1.7vw,1.25rem);max-width:54ch;margin:1.1rem 0 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:600;
+  font-size:.9rem;letter-spacing:.01em;padding:.8rem 1.4rem;border-radius:999px;
+  border:1px solid transparent;cursor:pointer;transition:transform .15s,background .25s,color .25s,border-color .25s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--on-dark)}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-dark{background:var(--walnut);color:var(--on-dark)}
+.btn-dark:hover{background:var(--walnut-2)}
+
+/* scroll cue */
+.availbar{background:var(--walnut);color:var(--on-dark)}
+.availbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;justify-content:center;
+  padding-block:.7rem;font-size:.8rem;letter-spacing:.04em;text-align:center}
+.availbar b{font-weight:600}
+.availbar .dot{width:5px;height:5px;border-radius:50%;background:var(--accent-2);display:inline-block}
+
+/* ===== Sections ===== */
+section{padding-block:clamp(3.6rem,8vh,6.5rem)}
+.section-head{max-width:62ch;margin-bottom:clamp(2rem,4vh,3rem)}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.9rem)}
+.section-head p{margin:1rem 0 0}
+
+/* About */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.8rem,4vw,4rem);align-items:center}
+.about .pic{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.about .pic img{width:100%;height:100%;object-fit:cover}
+.about .frame{position:absolute;inset:14px;border:1px solid rgba(255,255,255,.35);border-radius:8px;pointer-events:none}
+.about h2{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+.about p{color:var(--muted);margin:1.1rem 0 0}
+.sign{font-family:var(--ff-display);font-style:italic;font-size:1.3rem;color:var(--walnut);margin-top:1.4rem}
+
+/* Services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);
+  border:1px solid var(--line-soft);border-radius:16px;overflow:hidden}
+.card{background:var(--surface);padding:clamp(1.4rem,2.6vw,2rem);display:flex;flex-direction:column;gap:.7rem;
+  transition:background .3s}
+.card:hover{background:var(--surface-2)}
+.card .ic{width:34px;height:34px;color:var(--walnut)}
+.card .ic svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.18rem;font-weight:600;font-family:var(--ff-display)}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ===== Work carousel ===== */
+.work-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem}
+.car-nav{display:flex;gap:.5rem}
+.car-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s,border-color .2s,transform .15s}
+.car-nav button:hover{background:var(--surface-2);border-color:var(--walnut)}
+.car-nav button:active{transform:translateY(1px)}
+.car-nav svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.carousel{margin-top:2rem;display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;padding-bottom:1rem;scrollbar-width:thin}
+.carousel::-webkit-scrollbar{height:7px}
+.carousel::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.slide{scroll-snap-align:start;flex:0 0 min(84%,440px);min-width:0;
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.slide .ph{aspect-ratio:4/3;overflow:hidden}
+.slide .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,0,.2,1)}
+.slide:hover .ph img{transform:scale(1.05)}
+.slide .cap{padding:1.05rem 1.2rem 1.2rem}
+.slide .cap .k{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+.slide .cap h3{font-family:var(--ff-display);font-weight:500;font-size:1.3rem;margin:.35rem 0 0}
+.dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.2rem}
+.dots button{width:8px;height:8px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.dots button.on{background:var(--walnut);transform:scale(1.35)}
+
+/* ===== Parallax quote band ===== */
+.parallax{position:relative;color:var(--on-dark);text-align:center;overflow:hidden;isolation:isolate}
+.parallax .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;background-attachment:fixed}
+.parallax::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(22,15,9,.62)}
+.parallax .wrap{padding-block:clamp(4.5rem,13vh,8rem)}
+.parallax blockquote{margin:0 auto;max-width:18ch;font-family:var(--ff-display);font-style:italic;
+  font-weight:400;font-size:clamp(1.7rem,4.2vw,2.9rem);line-height:1.25;color:#fff}
+.parallax cite{display:block;margin-top:1.4rem;font-style:normal;font-family:var(--ff-body);
+  font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#e3d5bd}
+
+/* ===== Approach steps ===== */
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.4rem,3vw,2.4rem)}
+.step{display:flex;flex-direction:column;gap:1rem}
+.step .pic{border-radius:12px;overflow:hidden;aspect-ratio:16/11;box-shadow:var(--shadow-sm)}
+.step .pic img{width:100%;height:100%;object-fit:cover}
+.step .no{font-family:var(--ff-display);font-size:.95rem;color:var(--accent-2);font-weight:600;letter-spacing:.04em}
+.step h3{font-family:var(--ff-display);font-weight:500;font-size:1.4rem;margin:.1rem 0 .3rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.step.plain{justify-content:center;background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:12px;padding:clamp(1.4rem,3vw,2.2rem)}
+
+/* ===== Testimonial ===== */
+.quote-s{background:var(--surface-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.quote-s blockquote{margin:0 auto;max-width:34ch;text-align:center;font-family:var(--ff-display);
+  font-size:clamp(1.4rem,3.2vw,2.1rem);line-height:1.35;font-weight:400}
+.quote-s cite{display:block;margin-top:1.3rem;font-style:normal;font-family:var(--ff-body);
+  font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.stars{color:var(--accent-2);letter-spacing:.2em;margin-bottom:1rem;font-size:1rem}
+
+/* ===== Contact ===== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.contact h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+.contact p.lede{margin-top:1.1rem}
+.info{display:flex;flex-direction:column;gap:1.3rem;margin-top:1.4rem}
+.info .row{display:flex;gap:.9rem;align-items:flex-start}
+.info .ic{flex:none;width:22px;height:22px;color:var(--walnut);margin-top:.15rem}
+.info .ic svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.info .k{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.info .v{font-size:1.02rem;font-weight:500}
+.info .v button.copy{margin-left:.5rem;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:.16rem .5rem;cursor:pointer;vertical-align:middle;transition:all .2s}
+.info .v button.copy:hover{border-color:var(--walnut);color:var(--fg)}
+.cform{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;
+  padding:clamp(1.4rem,3vw,2rem);box-shadow:var(--shadow-sm)}
+.cform label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);font-weight:600;margin:0 0 .4rem}
+.cform .field{margin-bottom:1.1rem}
+.cform input,.cform textarea{width:100%;font-family:inherit;font-size:.95rem;color:var(--fg);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;transition:border-color .2s}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent)}
+.cform textarea{resize:vertical;min-height:120px}
+.form-note{font-size:.8rem;color:var(--faint);margin:.6rem 0 0}
+.form-ok{color:var(--accent-2);font-weight:600;font-size:.9rem;margin-top:.8rem}
+
+/* ===== Footer ===== */
+footer{background:var(--surface-2);border-top:1px solid var(--line-soft);padding-block:2.6rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+footer .fb{font-family:var(--ff-display);font-size:1.1rem}
+footer small{color:var(--faint);font-size:.78rem;line-height:1.7}
+footer .soc{display:flex;gap:1.2rem;font-size:.82rem;color:var(--muted)}
+footer .soc a{text-decoration:none}
+footer .soc a:hover{color:var(--fg)}
+
+/* reveal (progressive, safe at rest) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,0,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* mobile nav panel */
+.mnav{display:none}
+
+@media (max-width:860px){
+  nav.links,.lang.desk{display:none}
+  .menu-btn{display:inline-flex}
+  .about,.contact{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .hero .bg,.parallax .bg{background-attachment:scroll}
+  .mnav{display:block;position:fixed;inset:calc(env(safe-area-inset-top,0px) + 66px) 0 auto;z-index:45;
+    background:var(--surface);border-bottom:1px solid var(--line);transform:translateY(-130%);
+    transition:transform .32s ease;box-shadow:var(--shadow)}
+  .mnav.open{transform:none}
+  .mnav .wrap{display:flex;flex-direction:column;padding-block:1rem 1.4rem;gap:.2rem}
+  .mnav a{text-decoration:none;color:var(--fg);font-size:1.05rem;padding:.7rem .2rem;border-bottom:1px solid var(--line-soft)}
+  .mnav a:last-of-type{border-bottom:none}
+  .mnav .lang{align-self:flex-start;margin-top:1rem}
+}
+@media (max-width:540px){
+  .grid{grid-template-columns:1fr}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .hero .bg,.parallax .bg{background-attachment:scroll}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .slide .ph img{transition:none}
+}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <b>Jade India Morgan</b>
+      <span data-i18n="brand.tag">Menuiserie &amp; Ébénisterie</span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about" data-i18n="nav.about">L'atelier</a>
+      <a href="#services" data-i18n="nav.services">Savoir-faire</a>
+      <a href="#work" data-i18n="nav.work">Réalisations</a>
+      <a href="#approach" data-i18n="nav.approach">Démarche</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="lang desk" id="langToggle" role="switch" aria-checked="false" aria-label="Language — choose French or English">
+      <span class="opt on" data-l="fr">FR</span>
+      <span class="opt" data-l="en">EN</span>
+      <span class="knob" aria-hidden="true"></span>
+    </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <div class="wrap">
+    <a href="#about" data-i18n="nav.about">L'atelier</a>
+    <a href="#services" data-i18n="nav.services">Savoir-faire</a>
+    <a href="#work" data-i18n="nav.work">Réalisations</a>
+    <a href="#approach" data-i18n="nav.approach">Démarche</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <button class="lang" id="langToggleM" role="switch" aria-checked="false" aria-label="Language — choose French or English">
+      <span class="opt on" data-l="fr">FR</span><span class="opt" data-l="en">EN</span><span class="knob" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-block:0">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Menuiserie &amp; ébénisterie — Haute-Vienne, France</p>
+      <h1 data-i18n="hero.title">Le bois, façonné avec soin et précision.</h1>
+      <p data-i18n="hero.sub">Jade India Morgan conçoit et fabrique des pièces sur mesure, de l'atelier jusqu'à la pose, pour les maisons et les lieux faits pour durer.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work" data-i18n="hero.cta1">Voir les réalisations</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="availbar">
+    <div class="wrap">
+      <span data-i18n="avail.1">Sur rendez-vous</span><span class="dot"></span>
+      <span data-i18n="avail.2">Devis gratuit</span><span class="dot"></span>
+      <span data-i18n="avail.3">Près de Limoges &amp; alentours</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="pic reveal">
+        <img src="img/about.jpg" alt="" loading="lazy">
+        <span class="frame" aria-hidden="true"></span>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="about.eyebrow">L'atelier</p>
+        <h2 data-i18n="about.title">Un métier d'artisane, une sensibilité d'artiste.</h2>
+        <p data-i18n="about.p1">Installée près de Limoges, Jade est menuisière et ébéniste. À 29 ans, elle réunit une formation rigoureuse et un vrai regard créatif. Chaque projet commence par le dessin, l'écoute, et le choix attentif du bois.</p>
+        <p data-i18n="about.p2">Son travail est précis sans être froid, soigné sans esbroufe. L'idée est simple : fabriquer des pièces justes, bien faites, qui vieillissent bien.</p>
+        <p class="sign" data-i18n="about.sign">Façonné à la main, en Haute-Vienne.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="background:var(--surface-2)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="serv.eyebrow">Savoir-faire</p>
+        <h2 data-i18n="serv.title">Du meuble unique à l'agencement complet.</h2>
+        <p class="lede" data-i18n="serv.sub">Un savoir-faire complet du bois, pensé autour de votre projet et de votre lieu de vie.</p>
+      </div>
+      <div class="grid reveal">
+        <div class="card">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9h18M3 9l2-4h14l2 4M5 9v10h14V9M9 13h2"/></svg></span>
+          <h3 data-i18n="serv.c1.t">Cuisines sur mesure</h3>
+          <p data-i18n="serv.c1.p">Conçues pour votre espace et votre façon de vivre.</p>
+        </div>
+        <div class="card">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M4 18v2M20 18v2M4 14h16M8 10V7"/></svg></span>
+          <h3 data-i18n="serv.c2.t">Meubles &amp; ébénisterie</h3>
+          <p data-i18n="serv.c2.p">Tables, bureaux, rangements : des pièces pensées pour durer.</p>
+        </div>
+        <div class="card">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20v-3h4v-3h4v-3h4V8h4M4 20h4m0 0v-3h4m0 0v-3h4"/></svg></span>
+          <h3 data-i18n="serv.c3.t">Escaliers &amp; menuiserie</h3>
+          <p data-i18n="serv.c3.p">Escaliers, portes et finitions réalisés avec précision.</p>
+        </div>
+        <div class="card">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v5M14 9v5M9 14v6"/></svg></span>
+          <h3 data-i18n="serv.c4.t">Bibliothèques &amp; agencement</h3>
+          <p data-i18n="serv.c4.p">Des rangements intégrés, dessinés au millimètre.</p>
+        </div>
+        <div class="card">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21l6-6M14 4l6 6-3 3-6-6zM9 9l-5 5v3h3"/></svg></span>
+          <h3 data-i18n="serv.c5.t">Rénovation &amp; restauration</h3>
+          <p data-i18n="serv.c5.p">Redonner vie au bois ancien, avec respect.</p>
+        </div>
+        <div class="card">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
+          <h3 data-i18n="serv.c6.t">Pièces uniques</h3>
+          <p data-i18n="serv.c6.p">Une idée, un croquis, un objet que vous êtes seul à posséder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK CAROUSEL -->
+  <section id="work">
+    <div class="wrap">
+      <div class="work-head reveal">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="eyebrow" data-i18n="work.eyebrow">Réalisations</p>
+          <h2 data-i18n="work.title">Quelques projets récents.</h2>
+        </div>
+        <div class="car-nav">
+          <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="carousel" id="carousel" tabindex="0" aria-label="Selected work">
+        <figure class="slide">
+          <div class="ph"><img src="img/work-kitchen.jpg" alt="" loading="lazy"></div>
+          <figcaption class="cap"><span class="k">Limoges</span><h3 data-i18n="work.s1">Cuisine en chêne massif</h3></figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="ph"><img src="img/work-bookcase.jpg" alt="" loading="lazy"></div>
+          <figcaption class="cap"><span class="k">Haute-Vienne</span><h3 data-i18n="work.s2">Bibliothèque sur mesure</h3></figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="ph"><img src="img/work-console.jpg" alt="" loading="lazy"></div>
+          <figcaption class="cap"><span class="k" data-i18n="work.oneoff">Pièce unique</span><h3 data-i18n="work.s3">Console en noyer</h3></figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="ph"><img src="img/work-bath.jpg" alt="" loading="lazy"></div>
+          <figcaption class="cap"><span class="k">Limousin</span><h3 data-i18n="work.s4">Agencement de salle de bain</h3></figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="ph"><img src="img/work-interior.jpg" alt="" loading="lazy"></div>
+          <figcaption class="cap"><span class="k" data-i18n="work.home">Maison de famille</span><h3 data-i18n="work.s5">Aménagement intérieur</h3></figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="ph"><img src="img/work-detail.jpg" alt="" loading="lazy"></div>
+          <figcaption class="cap"><span class="k" data-i18n="work.studio">Atelier</span><h3 data-i18n="work.s6">Détail &amp; finition</h3></figcaption>
+        </figure>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- PARALLAX QUOTE -->
+  <section class="parallax" style="padding-block:0">
+    <div class="bg" style="background-image:url('img/parallax2.jpg')" aria-hidden="true"></div>
+    <div class="wrap">
+      <blockquote data-i18n="pq.quote">« Le bon travail ne crie pas. On le remarque quand on s'approche. »</blockquote>
+      <cite>— Jade</cite>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="appr.eyebrow">La démarche</p>
+        <h2 data-i18n="appr.title">Comment un projet prend forme.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="pic"><img src="img/design.jpg" alt="" loading="lazy"></div>
+          <div><span class="no">01</span>
+            <h3 data-i18n="appr.s1.t">Écoute &amp; dessin</h3>
+            <p data-i18n="appr.s1.p">On parle de l'usage, du lieu et du budget. Ensuite, je dessine.</p></div>
+        </div>
+        <div class="step plain reveal">
+          <div><span class="no">02</span>
+            <h3 data-i18n="appr.s2.t">Le choix du bois</h3>
+            <p data-i18n="appr.s2.p">Sélection des essences et des veinages, au plus près de l'idée et du lieu. Des matériaux sourcés avec soin, souvent localement.</p></div>
+        </div>
+        <div class="step plain reveal">
+          <div><span class="no">03</span>
+            <h3 data-i18n="appr.s3.t">L'atelier</h3>
+            <p data-i18n="appr.s3.p">Coupe, assemblage, ponçage, finition. Le temps qu'il faut pour bien faire, pas une minute de moins.</p></div>
+        </div>
+        <div class="step reveal">
+          <div class="pic"><img src="img/insitu.jpg" alt="" loading="lazy"></div>
+          <div><span class="no">04</span>
+            <h3 data-i18n="appr.s4.t">La pose</h3>
+            <p data-i18n="appr.s4.p">Livraison et installation soignées, chez vous. La pièce trouve enfin sa place.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="quote-s">
+    <div class="wrap reveal">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <blockquote data-i18n="test.quote">« Jade a compris exactement ce que nous voulions, puis l'a rendu meilleur. Une précision rare, et une personne adorable avec qui travailler. »</blockquote>
+      <cite data-i18n="test.by">Famille R., Limoges</cite>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="cont.eyebrow">Contact</p>
+        <h2 data-i18n="cont.title">Parlons de votre projet.</h2>
+        <p class="lede" data-i18n="cont.sub">Une idée en tête, un espace à meubler, une pièce à créer ? Écrivez-moi. Je réponds à chaque message.</p>
+        <div class="info">
+          <div class="row">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><div class="k" data-i18n="cont.loc.k">Atelier</div>
+              <div class="v" data-i18n="cont.loc.v">Près de Limoges, Haute-Vienne (87), France</div></div>
+          </div>
+          <div class="row">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span>
+            <div><div class="k">Email</div>
+              <div class="v"><span id="email">contact@jadeindiamorgan.fr</span><button class="copy" data-copy="#email" data-i18n="cont.copy">Copier</button></div></div>
+          </div>
+          <div class="row">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l2 5v1a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 1-2z"/></svg></span>
+            <div><div class="k" data-i18n="cont.tel.k">Téléphone</div>
+              <div class="v"><span id="tel">+33 6 00 00 00 00</span><button class="copy" data-copy="#tel" data-i18n="cont.copy">Copier</button></div></div>
+          </div>
+        </div>
+      </div>
+      <form class="cform reveal" id="cform" novalidate>
+        <div class="field"><label for="f-name" data-i18n="form.name">Votre nom</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email" data-i18n="form.email">Votre email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-msg" data-i18n="form.msg">Votre projet</label>
+          <textarea id="f-msg" name="msg" required></textarea></div>
+        <button class="btn btn-dark" type="submit" data-i18n="form.send">Envoyer</button>
+        <p class="form-note" data-i18n="form.note">Ce formulaire est une démonstration. En attendant sa mise en service, écrivez directement à l'adresse ci-dessus.</p>
+        <p class="form-ok" id="formOk" hidden data-i18n="form.ok">Merci ! Copiez votre message et envoyez-le à l'adresse email ci-dessus.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fb">Jade India Morgan</div>
+      <small data-i18n="foot.line">Menuiserie &amp; ébénisterie · Haute-Vienne, France</small>
+    </div>
+    <div class="soc">
+      <a href="#work" data-i18n="foot.work">Réalisations</a>
+      <a href="#contact" data-i18n="foot.contact">Contact</a>
+    </div>
+    <small>© <span id="yr"></span> Jade India Morgan</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+  var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
+
+  /* ---------- i18n ---------- */
+  var T={
+    "brand.tag":["Menuiserie & Ébénisterie","Joinery & Cabinetmaking"],
+    "nav.about":["L'atelier","The workshop"],
+    "nav.services":["Savoir-faire","What I make"],
+    "nav.work":["Réalisations","Work"],
+    "nav.approach":["Démarche","Approach"],
+    "nav.contact":["Contact","Contact"],
+    "hero.eyebrow":["Menuiserie & ébénisterie — Haute-Vienne, France","Joinery & cabinetmaking — Haute-Vienne, France"],
+    "hero.title":["Le bois, façonné avec soin et précision.","Wood, shaped with care and precision."],
+    "hero.sub":["Jade India Morgan conçoit et fabrique des pièces sur mesure, de l'atelier jusqu'à la pose, pour les maisons et les lieux faits pour durer.","Jade India Morgan designs and builds bespoke pieces, from the workshop through to installation, for homes and spaces made to last."],
+    "hero.cta1":["Voir les réalisations","See the work"],
+    "hero.cta2":["Me contacter","Get in touch"],
+    "avail.1":["Sur rendez-vous","By appointment"],
+    "avail.2":["Devis gratuit","Free quotes"],
+    "avail.3":["Près de Limoges & alentours","Limoges & surrounding area"],
+    "about.eyebrow":["L'atelier","The workshop"],
+    "about.title":["Un métier d'artisane, une sensibilité d'artiste.","A craftsperson's trade, an artist's eye."],
+    "about.p1":["Installée près de Limoges, Jade est menuisière et ébéniste. À 29 ans, elle réunit une formation rigoureuse et un vrai regard créatif. Chaque projet commence par le dessin, l'écoute, et le choix attentif du bois.","Based near Limoges, Jade is a trained joiner and cabinetmaker. At 29, she brings together rigorous training and a real creative eye. Every project starts with drawing, listening, and the careful choice of timber."],
+    "about.p2":["Son travail est précis sans être froid, soigné sans esbroufe. L'idée est simple : fabriquer des pièces justes, bien faites, qui vieillissent bien.","Her work is precise without being cold, refined without the swagger. The idea is simple: make honest, well-built pieces that age gracefully."],
+    "about.sign":["Façonné à la main, en Haute-Vienne.","Handmade in the Haute-Vienne."],
+    "serv.eyebrow":["Savoir-faire","What I make"],
+    "serv.title":["Du meuble unique à l'agencement complet.","From a single piece to a whole fitted room."],
+    "serv.sub":["Un savoir-faire complet du bois, pensé autour de votre projet et de votre lieu de vie.","Full woodworking craft, shaped around your project and the way you live."],
+    "serv.c1.t":["Cuisines sur mesure","Bespoke kitchens"],
+    "serv.c1.p":["Conçues pour votre espace et votre façon de vivre.","Designed around your space and the way you live."],
+    "serv.c2.t":["Meubles & ébénisterie","Furniture & cabinetmaking"],
+    "serv.c2.p":["Tables, bureaux, rangements : des pièces pensées pour durer.","Tables, desks and storage, built to last."],
+    "serv.c3.t":["Escaliers & menuiserie","Stairs & joinery"],
+    "serv.c3.p":["Escaliers, portes et finitions réalisés avec précision.","Staircases, doors and trim made with precision."],
+    "serv.c4.t":["Bibliothèques & agencement","Shelving & built-ins"],
+    "serv.c4.p":["Des rangements intégrés, dessinés au millimètre.","Fitted storage, drawn to the millimetre."],
+    "serv.c5.t":["Rénovation & restauration","Renovation & restoration"],
+    "serv.c5.p":["Redonner vie au bois ancien, avec respect.","Bringing old timber back to life, with respect."],
+    "serv.c6.t":["Pièces uniques","One-off pieces"],
+    "serv.c6.p":["Une idée, un croquis, un objet que vous êtes seul à posséder.","An idea, a sketch, an object that is yours alone."],
+    "work.eyebrow":["Réalisations","Selected work"],
+    "work.title":["Quelques projets récents.","A few recent projects."],
+    "work.oneoff":["Pièce unique","One-off"],
+    "work.home":["Maison de famille","Family home"],
+    "work.studio":["Atelier","Studio"],
+    "work.s1":["Cuisine en chêne massif","Solid oak kitchen"],
+    "work.s2":["Bibliothèque sur mesure","Fitted bookcase"],
+    "work.s3":["Console en noyer","Walnut console table"],
+    "work.s4":["Agencement de salle de bain","Fitted bathroom"],
+    "work.s5":["Aménagement intérieur","Interior fit-out"],
+    "work.s6":["Détail & finition","Detail & finish"],
+    "pq.quote":["« Le bon travail ne crie pas. On le remarque quand on s'approche. »","\u201CGood work doesn't shout. You notice it when you get close.\u201D"],
+    "appr.eyebrow":["La démarche","The approach"],
+    "appr.title":["Comment un projet prend forme.","How a project takes shape."],
+    "appr.s1.t":["Écoute & dessin","Listening & drawing"],
+    "appr.s1.p":["On parle de l'usage, du lieu et du budget. Ensuite, je dessine.","We talk about use, place and budget. Then I draw."],
+    "appr.s2.t":["Le choix du bois","Choosing the timber"],
+    "appr.s2.p":["Sélection des essences et des veinages, au plus près de l'idée et du lieu. Des matériaux sourcés avec soin, souvent localement.","Choosing species and grain to suit the idea and the setting. Materials sourced with care, often locally."],
+    "appr.s3.t":["L'atelier","The workshop"],
+    "appr.s3.p":["Coupe, assemblage, ponçage, finition. Le temps qu'il faut pour bien faire, pas une minute de moins.","Cutting, joinery, sanding, finishing. The time it takes to do it right, not a minute less."],
+    "appr.s4.t":["La pose","Installation"],
+    "appr.s4.p":["Livraison et installation soignées, chez vous. La pièce trouve enfin sa place.","Careful delivery and installation in your home. The piece finally finds its place."],
+    "test.quote":["« Jade a compris exactement ce que nous voulions, puis l'a rendu meilleur. Une précision rare, et une personne adorable avec qui travailler. »","\u201CJade understood exactly what we wanted, then made it better. Rare precision, and a genuine pleasure to work with.\u201D"],
+    "test.by":["Famille R., Limoges","The R. family, Limoges"],
+    "cont.eyebrow":["Contact","Contact"],
+    "cont.title":["Parlons de votre projet.","Let's talk about your project."],
+    "cont.sub":["Une idée en tête, un espace à meubler, une pièce à créer ? Écrivez-moi. Je réponds à chaque message.","Have an idea, a space to furnish, a piece to create? Send me a message. I reply to every one."],
+    "cont.loc.k":["Atelier","Workshop"],
+    "cont.loc.v":["Près de Limoges, Haute-Vienne (87), France","Near Limoges, Haute-Vienne (87), France"],
+    "cont.tel.k":["Téléphone","Phone"],
+    "cont.copy":["Copier","Copy"],
+    "form.name":["Votre nom","Your name"],
+    "form.email":["Votre email","Your email"],
+    "form.msg":["Votre projet","Your project"],
+    "form.send":["Envoyer","Send"],
+    "form.note":["Ce formulaire est une démonstration. En attendant sa mise en service, écrivez directement à l'adresse ci-dessus.","This form is a demonstration. Until it is connected, please write directly to the address above."],
+    "form.ok":["Merci ! Copiez votre message et envoyez-le à l'adresse email ci-dessus.","Thank you! Please copy your message and send it to the email address above."],
+    "foot.line":["Menuiserie & ébénisterie · Haute-Vienne, France","Joinery & cabinetmaking · Haute-Vienne, France"],
+    "foot.work":["Réalisations","Work"],
+    "foot.contact":["Contact","Contact"]
+  };
+  var COPIED=["Copié ✓","Copied ✓"];
+  var idx=0; /* 0 fr, 1 en */
+
+  function apply(lang){
+    idx = lang==='en'?1:0;
+    document.documentElement.lang = lang;
+    var nodes=document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<nodes.length;i++){
+      var k=nodes[i].getAttribute('data-i18n');
+      if(T[k]) nodes[i].textContent=T[k][idx];
+    }
+    // toggles
+    document.querySelectorAll('.lang').forEach(function(t){
+      t.setAttribute('aria-checked', lang==='en'?'true':'false');
+      t.querySelectorAll('.opt').forEach(function(o){
+        o.classList.toggle('on', o.getAttribute('data-l')===lang);
+      });
+    });
+    try{localStorage.setItem('jim_lang',lang);}catch(e){}
+  }
+  function toggleLang(){ apply(idx===0?'en':'fr'); }
+
+  var saved='fr';
+  try{var s=localStorage.getItem('jim_lang'); if(s==='en'||s==='fr') saved=s;}catch(e){}
+  apply(saved);
+
+  document.querySelectorAll('.lang').forEach(function(t){
+    t.addEventListener('click',toggleLang);
+    t.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleLang();}
+    });
+  });
+
+  /* ---------- mobile menu ---------- */
+  var mb=document.getElementById('menuBtn'), mnav=document.getElementById('mnav');
+  if(mb&&mnav){
+    mb.addEventListener('click',function(){
+      var open=mnav.classList.toggle('open');
+      mb.setAttribute('aria-expanded',open?'true':'false');
+    });
+    mnav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){mnav.classList.remove('open');mb.setAttribute('aria-expanded','false');});
+    });
+  }
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.querySelector(btn.getAttribute('data-copy'));
+      if(!el) return;
+      var txt=el.textContent.trim();
+      function done(){var o=btn.textContent;btn.textContent=COPIED[idx];setTimeout(function(){btn.textContent=T['cont.copy'][idx];},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,function(){select(el);});
+      }else{select(el);}
+    });
+  });
+  function select(el){try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
+
+  /* ---------- contact form (demo) ---------- */
+  var cf=document.getElementById('cform');
+  if(cf){cf.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!cf.checkValidity()){cf.reportValidity&&cf.reportValidity();return;}
+    var ok=document.getElementById('formOk'); if(ok) ok.hidden=false;
+  });}
+
+  /* ---------- carousel ---------- */
+  var car=document.getElementById('carousel');
+  var slides=car?Array.prototype.slice.call(car.querySelectorAll('.slide')):[];
+  var dotsWrap=document.getElementById('dots');
+  var dots=[];
+  if(car&&slides.length){
+    slides.forEach(function(_,i){
+      var d=document.createElement('button');
+      d.setAttribute('aria-label','Slide '+(i+1));
+      d.addEventListener('click',function(){goTo(i);});
+      dotsWrap.appendChild(d); dots.push(d);
+    });
+    function curIndex(){
+      var min=1e9,ci=0;
+      slides.forEach(function(s,i){var d=Math.abs(s.offsetLeft-car.scrollLeft);if(d<min){min=d;ci=i;}});
+      return ci;
+    }
+    function mark(){var ci=curIndex();dots.forEach(function(d,i){d.classList.toggle('on',i===ci);});}
+    function goTo(i){i=(i+slides.length)%slides.length;car.scrollTo({left:slides[i].offsetLeft,behavior:'smooth'});}
+    window.__goTo=goTo;
+    document.getElementById('next').addEventListener('click',function(){goTo(curIndex()+1);});
+    document.getElementById('prev').addEventListener('click',function(){goTo(curIndex()-1);});
+    car.addEventListener('scroll',function(){window.requestAnimationFrame(mark);});
+    car.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();goTo(curIndex()+1);}
+      if(e.key==='ArrowLeft'){e.preventDefault();goTo(curIndex()-1);}
+    });
+    mark();
+    // gentle autoplay, pause on hover/focus/touch
+    var timer=null, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function play(){ if(reduce) return; stop(); timer=setInterval(function(){
+      var ci=curIndex(); goTo(ci+1>=slides.length?0:ci+1);
+    },5200);}
+    function stop(){ if(timer){clearInterval(timer);timer=null;} }
+    ['mouseenter','focusin','touchstart','pointerdown'].forEach(function(ev){car.addEventListener(ev,stop);});
+    ['mouseleave','focusout'].forEach(function(ev){car.addEventListener(ev,play);});
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():play();});
+    play();
+  }
+
+  /* ---------- reveal on scroll (safe) ---------- */
+  var rev=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rev.forEach(function(el){io.observe(el);});
+    // safety: ensure everything visible shortly after load (thumbnails, edge cases)
+    window.addEventListener('load',function(){setTimeout(function(){rev.forEach(function(el){el.classList.add('in');});},1400);});
+  }else{
+    rev.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
